@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080713">
+  <meta name="description" content="The Unknown World — a quiet, mysterious exploration RPG. Begin your journey in the Silent Library.">
+  <title>The Unknown World — The Silent Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/world.css">
+</head>
+<body>
+  <div id="uw-app" class="uw-app">
+    <canvas id="uw-world" aria-label="3D exploration view of the Silent Library"></canvas>
+
+    <div class="uw-vignette" aria-hidden="true"></div>
+    <div class="uw-grain" aria-hidden="true"></div>
+
+    <header class="uw-topbar">
+      <a class="uw-brand" href="#" id="uw-brand-home" aria-label="Return to the website">
+        <span class="uw-brand-mark">✦</span><span><b>THE UNKNOWN WORLD</b><small>AN OPEN-ENDED EXPLORATION RPG</small></span>
+      </a>
+      <div class="uw-top-center"><span class="uw-region-dot"></span><span>THE FORGOTTEN REALM</span><i>/</i><b>THE SILENT LIBRARY</b></div>
+      <div class="uw-top-actions">
+        <button class="uw-icon-button" id="uw-journal-open" type="button" aria-label="Open journal" title="Journal (J)"><span>⌑</span><em>JOURNAL</em></button>
+        <button class="uw-icon-button" id="uw-inventory-open" type="button" aria-label="Open inventory" title="Inventory (I)"><span>◇</span><em>BAG</em></button>
+        <button class="uw-icon-button" id="uw-map-open" type="button" aria-label="Open map" title="Map (M)"><span>⌖</span><em>MAP</em></button>
+        <button class="uw-icon-button" id="uw-settings-open" type="button" aria-label="Open settings" title="Settings"><span>⚙</span><em>SETTINGS</em></button>
+        <button class="uw-exit-button" id="uw-exit" type="button" title="Return to the website">EXIT <span>↗</span></button>
+      </div>
+    </header>
+
+    <section class="uw-player-status" aria-label="Player status">
+      <div class="uw-avatar"><span>W</span><i></i></div>
+      <div class="uw-player-copy"><b>Wanderer</b><span id="uw-player-rank">RANK 01 · NOVICE CARTOGRAPHER</span><div class="uw-xp"><span id="uw-xp-fill"></span></div></div>
+      <div class="uw-stat"><small>KNOWLEDGE</small><b id="uw-knowledge">0</b></div>
+      <div class="uw-stat"><small>REPUTATION</small><b id="uw-reputation">0</b></div><div class="uw-stat"><small>DISCOVERIES</small><b id="uw-discovery-count">0 / 6</b></div>
+    </section>
+
+    <aside class="uw-quest-card" aria-live="polite">
+      <div class="uw-quest-kicker"><span class="uw-pulse"></span> ACTIVE JOURNEY</div>
+      <b id="uw-quest-title">The Name Beneath Dust</b>
+      <p id="uw-quest-description">Find three traces left by the library's first keepers.</p>
+      <div class="uw-quest-progress"><span id="uw-quest-progress-fill"></span></div>
+      <small id="uw-quest-progress-label">0 / 3 MAIN CLUES</small>
+      <button id="uw-quest-journal" type="button">VIEW IN JOURNAL <span>↗</span></button>
+    </aside>
+
+    <div class="uw-location-toast" id="uw-location-toast" aria-live="polite">
+      <small>YOU HAVE ENTERED</small><b>THE SILENT LIBRARY</b><span>Where forgotten words still breathe.</span>
+    </div>
+
+    <div class="uw-interaction" id="uw-interaction" hidden>
+      <span class="uw-interaction-key" id="uw-interaction-key">E</span>
+      <span><small id="uw-interaction-type">INVESTIGATE</small><b id="uw-interaction-name">Ancient object</b></span>
+      <button id="uw-interact-button" type="button" aria-label="Interact">↵</button>
+    </div>
+
+    <div class="uw-bottom-hint" id="uw-bottom-hint"><span class="uw-keycap">W A S D</span> MOVE <i>·</i> <span class="uw-keycap">DRAG</span> LOOK <i>·</i> <span class="uw-keycap">E</span> INTERACT</div>
+
+    <div class="uw-mobile-controls" id="uw-mobile-controls" aria-label="Touch controls">
+      <div class="uw-joystick" id="uw-joystick"><div class="uw-joystick-ring"></div><div class="uw-joystick-knob" id="uw-joystick-knob"></div></div>
+      <div class="uw-touch-look" id="uw-touch-look" aria-hidden="true">DRAG TO LOOK</div>
+      <button class="uw-touch-interact" id="uw-touch-interact" type="button" aria-label="Interact">↵</button>
+    </div>
+
+    <div class="uw-modal-layer" id="uw-modal-layer" hidden>
+      <section class="uw-modal" id="uw-modal" role="dialog" aria-modal="true" aria-labelledby="uw-modal-title">
+        <button class="uw-modal-close" id="uw-modal-close" type="button" aria-label="Close">×</button>
+        <div class="uw-modal-eyebrow" id="uw-modal-eyebrow">FIELD NOTES</div>
+        <div class="uw-modal-icon" id="uw-modal-icon">✦</div>
+        <h2 id="uw-modal-title">A forgotten record</h2>
+        <div class="uw-modal-body" id="uw-modal-body"></div>
+        <div class="uw-modal-actions" id="uw-modal-actions"></div>
+      </section>
+    </div>
+
+    <div class="uw-panel-layer" id="uw-panel-layer" hidden>
+      <section class="uw-panel" role="dialog" aria-modal="true" aria-labelledby="uw-panel-title">
+        <header><div><small id="uw-panel-kicker">YOUR RECORD</small><h2 id="uw-panel-title">Journal</h2></div><button class="uw-panel-close" id="uw-panel-close" type="button" aria-label="Close panel">×</button></header>
+        <nav class="uw-panel-tabs" id="uw-panel-tabs" aria-label="Panel tabs"></nav>
+        <div class="uw-panel-content" id="uw-panel-content"></div>
+      </section>
+    </div>
+
+    <div class="uw-rotate-prompt" id="uw-rotate-prompt" hidden>
+      <div class="uw-rotate-art"><span>▱</span><i>↻</i></div>
+      <small>THE WORLD IS WIDER THAN IT SEEMS</small>
+      <h2>Turn your device sideways</h2>
+      <p>The journey is designed for landscape play. You can also continue in portrait mode.</p>
+      <button id="uw-continue-portrait" type="button">CONTINUE IN PORTRAIT</button>
+    </div>
+
+    <div class="uw-start-screen" id="uw-start-screen">
+      <div class="uw-start-backdrop"></div>
+      <div class="uw-start-content">
+        <div class="uw-start-kicker"><span>✦</span> A WORLD WAITING TO BE REMEMBERED</div>
+        <h1>THE UNKNOWN<br><i>WORLD</i></h1>
+        <p class="uw-start-lede">Some places disappear from maps. Others disappear from memory. This one is waiting for someone to remember.</p>
+        <div class="uw-start-divider"><span></span><i>THE FIRST CHAPTER</i><span></span></div>
+        <h2>The Silent Library</h2>
+        <p class="uw-start-description">Walk through a forgotten archive, follow the traces of its keepers, and uncover a room that was never meant to be found.</p>
+        <div class="uw-start-facts"><span>✧ SINGLE PLAYER</span><span>✧ EXPLORATION & MYSTERY</span><span>✧ YOUR PROGRESS SAVES HERE</span></div>
+        <div class="uw-start-buttons">
+          <button id="uw-start-new" class="uw-primary-button" type="button"><span>BEGIN JOURNEY</span><b>↗</b></button>
+          <button id="uw-continue" class="uw-secondary-button" type="button" hidden>CONTINUE JOURNEY</button>
+        </div>
+        <small class="uw-start-footnote">A quiet journey. No timers. No pressure to rush.</small>
+      </div>
+      <div class="uw-start-confirm" id="uw-start-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="uw-new-journey-title">
+        <section class="uw-start-confirm-card">
+          <small>STARTING OVER</small>
+          <h2 id="uw-new-journey-title">Leave this story behind?</h2>
+          <p>Your current Silent Library discoveries and journal will be replaced by a fresh journey on this device.</p>
+          <div class="uw-start-confirm-actions">
+            <button id="uw-new-journey-cancel" type="button">KEEP MY JOURNEY</button>
+            <button id="uw-new-journey-confirm" type="button">START FRESH</button>
+          </div>
+        </section>
+      </div>
+      <div class="uw-start-art" aria-hidden="true">
+        <div class="uw-orbit uw-orbit-one"></div><div class="uw-orbit uw-orbit-two"></div>
+        <div class="uw-start-sigil">✧</div>
+        <div class="uw-arch-outer"><div class="uw-arch-inner"><div class="uw-arch-light"></div><div class="uw-arch-door"></div></div></div>
+        <div class="uw-art-platform"></div>
+        <div class="uw-art-book"><span></span></div>
+        <div class="uw-art-particles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="uw-art-caption">THE ARCHIVE OF WHAT WAS LOST <span>— 001</span></div>
+      </div>
+      <button class="uw-start-exit" id="uw-start-exit" type="button">← RETURN TO WEBSITE</button>
+    </div>
+
+    <div class="uw-save-toast" id="uw-save-toast" role="status">Progress saved</div>
+    <div class="uw-fade" id="uw-fade"></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
