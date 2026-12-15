@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" fill="none">
+<defs>
+ <linearGradient id="bg" x1="80" y1="20" x2="820" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#272039"/><stop offset=".52" stop-color="#171426"/><stop offset="1" stop-color="#0b0a17"/></linearGradient>
+ <linearGradient id="gold" x1="450" y1="30" x2="450" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0c9"/><stop offset=".5" stop-color="#d3a77d"/><stop offset="1" stop-color="#6a526b"/></linearGradient>
+ <radialGradient id="light" cx="0" cy="0" r="1" gradientTransform="matrix(0 250 -220 0 450 190)" gradientUnits="userSpaceOnUse"><stop stop-color="#d8b8ac" stop-opacity=".52"/><stop offset="1" stop-color="#c5a1cb" stop-opacity="0"/></radialGradient>
+ <linearGradient id="robe" x1="340" y1="230" x2="560" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#9f8cad"/><stop offset="1" stop-color="#30273e"/></linearGradient>
+ <filter id="blur" x="0" y="0" width="900" height="430" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="900" height="430" rx="18" fill="url(#bg)"/>
+<path d="M0 0h900v430H0z" fill="url(#light)"/>
+<!-- Tall, receding archive shelves -->
+<g opacity=".85" stroke="#9b7f78" stroke-opacity=".52" stroke-width="4">
+ <path d="M25 40v340M140 25v355M760 25v355M875 40v340"/>
+ <path d="M15 105h130M15 190h130M15 275h130M15 355h130M755 105h130M755 190h130M755 275h130M755 355h130"/>
+</g>
+<g opacity=".45">
+ <path d="M35 55h12v46H35zm25-7h17v53H60zm31 15h14v38H91zm-52 99h15v38H39zm31-7h16v45H70zm30 15h13v30h-13zM780 54h12v48h-12zm25-10h15v58h-15zm32 20h13v38h-13zm-51 137h15v41h-15zm31-10h16v51h-16zm30 11h13v40h-13z" fill="#c3a083"/>
+ <path d="M33 120h105v4H33zm0 83h105v4H33zm0 82h105v4H33zm0 82h105v4H33zm737-247h105v4H770zm0 83h105v4H770zm0 82h105v4H770zm0 82h105v4H770z" fill="#d0a987"/>
+</g>
+<!-- Stained glass window and arch -->
+<path d="M330 318V160a120 120 0 0 1 240 0v158" stroke="url(#gold)" stroke-opacity=".7" stroke-width="8"/>
+<path d="M355 318V160a95 95 0 0 1 190 0v158" fill="#8b748f" fill-opacity=".1" stroke="#d1ae88" stroke-opacity=".34" stroke-width="3"/>
+<path d="M450 65v253M355 183h190" stroke="#c49e80" stroke-opacity=".45" stroke-width="3"/>
+<path d="M450 82 490 160 450 242 410 160 450 82Z" fill="#d9b3c0" fill-opacity=".16" stroke="#dbc19f" stroke-opacity=".62" stroke-width="2"/>
+<path d="M450 130 477 160 450 191 423 160 450 130Z" fill="#f2d39e" fill-opacity=".35"/>
+<ellipse cx="450" cy="327" rx="260" ry="45" fill="#e7ba92" fill-opacity=".08" filter="url(#blur)"/>
+<!-- Floating memory fragments -->
+<g fill="#f3d09a">
+ <circle cx="270" cy="139" r="3"/><circle cx="626" cy="105" r="2.5"/><circle cx="652" cy="244" r="2"/><circle cx="280" cy="275" r="2.5"/><circle cx="590" cy="302" r="2"/><circle cx="370" cy="85" r="2"/>
+</g>
+<g stroke="#f3d09a" stroke-opacity=".55" stroke-width="1.5"><path d="m270 125 4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Zm360-39 3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z"/></g>
+<!-- Echo Keeper silhouette -->
+<path d="M450 211c-39 0-53 39-47 71l-39 108h172l-39-108c6-32-8-71-47-71Z" fill="url(#robe)" fill-opacity=".93"/>
+<ellipse cx="450" cy="208" rx="36" ry="43" fill="#d8c4bd" fill-opacity=".7"/>
+<path d="M410 211c1-39 17-62 42-62 25 0 42 23 42 62l-18-18-22-8-22 8-22 18Z" fill="#272138"/>
+<path d="M433 207a5 5 0 1 0 0 .1m34-.1a5 5 0 1 0 0 .1" stroke="#f3d09a" stroke-width="5" stroke-linecap="round"/>
+<path d="M450 266v104M429 306h42" stroke="#e7c49a" stroke-opacity=".6" stroke-width="2"/>
+<!-- Atlas in the foreground -->
+<g transform="translate(376 344) rotate(-4)">
+ <path d="M0 4c28-15 51-10 74 5 22-15 48-20 77-5v60c-29-14-55-10-77 6C51 54 28 50 0 64V4Z" fill="#57445f" stroke="#dbb68a" stroke-width="3"/>
+ <path d="M74 9v61M18 20c16-6 31-4 43 4m-43 9c16-6 31-4 43 4m-43 9c16-6 31-4 43 4m31-26c16-6 31-4 43 4m-43 9c16-6 31-4 43 4" stroke="#e9d1ad" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+ <path d="m74-18 5 12 13 5-13 5-5 13-5-13-13-5 13-5 5-12Z" fill="#f3d09a"/>
+</g>
+<path d="M0 390c174-35 289-13 450-4 166 9 293-28 450 4v40H0v-40Z" fill="#080713" fill-opacity=".62"/>
+<text x="34" y="405" fill="#d2b28f" fill-opacity=".8" font-family="Georgia,serif" font-size="13" letter-spacing="3">THE SILENT LIBRARY · THE FIRST MEMORY</text>
+</svg>
